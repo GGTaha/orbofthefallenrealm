@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b1eonbpkcowiq"]
+
+[ext_resource type="Script" uid="uid://dos3f8vaf6lg3" path="res://scripts/starting_cutscene.gd" id="1_e6xmt"]
+[ext_resource type="VideoStream" uid="uid://q77ntq5klwof" path="res://assets/UI/Cutscene_FULLFINAL.ogv" id="1_u2gcp"]
+[ext_resource type="Texture2D" uid="uid://cww31l5hwlhoo" path="res://assets/UI/Sprite-0005.png" id="3_iuwd2"]
+
+[node name="Node2D" type="Node2D" unique_id=382715588]
+script = ExtResource("1_e6xmt")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=842386097]
+scale = Vector2(0.75, 0.75)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Node2D" unique_id=1045806465]
+offset_left = 0.3333329
+offset_top = 10.0
+offset_right = 852.3333
+offset_bottom = 490.0
+stream = ExtResource("1_u2gcp")
+autoplay = true
+
+[node name="Sprite0005" type="Sprite2D" parent="." unique_id=711559515]
+position = Vector2(46, 351)
+texture = ExtResource("3_iuwd2")
+
+[connection signal="finished" from="Node2D/VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://b30tcr0tj1m7j"]
+
+[ext_resource type="Texture2D" uid="uid://cflgdbdlh7sw8" path="res://assets/bullet/Effect-Sheet.png" id="1_f7bs4"]
+[ext_resource type="Script" uid="uid://csfqf118vxtmj" path="res://scripts/boss_bullet.gd" id="1_i5ved"]
+[ext_resource type="Shader" uid="uid://222oynvs25on" path="res://scripts/boss_bullet.gdshader" id="2_borja"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f7bs4"]
+radius = 2.0
+height = 14.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ejsxv"]
+shader = ExtResource("2_borja")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5ved"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_borja"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejsxv"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4sj7d"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43ybc"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7e5r"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tpfud"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4ssv"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gnej"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tu1f"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybt7l"]
+atlas = ExtResource("1_f7bs4")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7ouku"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5ved")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_borja")
+}],
+"loop": true,
+"name": &"charge",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejsxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4sj7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43ybc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7e5r")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tpfud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4ssv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gnej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tu1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybt7l")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 10.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_borja"]
+colors = PackedColorArray(1, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_borja"]
+gradient = SubResource("Gradient_borja")
+width = 40
+height = 20
+fill = 1
+fill_from = Vector2(0.5173913, 0.50869566)
+fill_to = Vector2(0.7304348, 0.2521739)
+
+[node name="BossBullet" type="Area2D" unique_id=1862963235]
+script = ExtResource("1_i5ved")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1428676651]
+position = Vector2(-1, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_f7bs4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1539610267]
+material = SubResource("ShaderMaterial_ejsxv")
+position = Vector2(-3, -1)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_7ouku")
+animation = &"fly"
+flip_h = true
+
+[node name="Timer" type="Timer" parent="." unique_id=661476752]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=839685620]
+position = Vector2(10.999996, 6.499998)
+scale = Vector2(4.45, 6.1499996)
+color = Color(1, 0, 0.016666412, 1)
+texture = SubResource("GradientTexture2D_borja")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dle57goxr0cg"]
+
+[ext_resource type="VideoStream" uid="uid://dtsuq1resp8pk" path="res://assets/UI/output.ogv" id="1_547h3"]
+[ext_resource type="Script" uid="uid://larh6f0c6nwy" path="res://scripts/ending_cutscene.gd" id="1_mfdyn"]
+[ext_resource type="PackedScene" uid="uid://80udi3ks8w4i" path="res://scenes/menu.tscn" id="2_wgvga"]
+
+[node name="Node2D" type="Node2D" unique_id=2049694578]
+script = ExtResource("1_mfdyn")
+main_menu_scene = ExtResource("2_wgvga")
+fade_duration = null
+
+[node name="Node2D" type="Node2D" parent="." unique_id=771194290]
+scale = Vector2(0.75, 0.75)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Node2D" unique_id=1864662232]
+offset_left = 0.3333329
+offset_top = 10.0
+offset_right = 852.3333
+offset_bottom = 490.0
+stream = ExtResource("1_547h3")
+autoplay = true
+
+[connection signal="finished" from="Node2D/VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
